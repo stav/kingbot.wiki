@@ -1,7 +1,7 @@
 The bot tried to create orders from a stale signal that was received a half an hour
-after the tip was originally posted because the JunctionBot service used to forward
-the tip has the "standard" subscription for only USD$1.00 per month so it has up
-to one (1) hour delay.
+after the tip was originally posted because the [Junction bot][1] service used to 
+forward the tip has the "standard" subscription for only USD$1.00 per month so it 
+has up to one (1) hour delay.
 
 The orders were all rejected. I have not checked the exchange history but I'm guessing
 that the price moved past the entry price in the half hour that the tip took to arrive
@@ -68,3 +68,6 @@ Kingbot to create four (4) SELL_STOP orders:
 Order rejected:
 
     message: "Invalid prices(limit)"
+
+
+[1]: https://github.com/stav/kingbot/wiki/Components#junction-bot
