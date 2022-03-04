@@ -3,7 +3,11 @@ after the tip was originally posted because the JunctionBot service used to forw
 the tip has the "standard" subscription for only USD$1.00 per month so it has up
 to one (1) hour delay.
 
-More expensive plans have instantaneous delivery.
+The orders were all rejected. I have not checked the exchange history but I'm guessing
+that the price moved past the entry price in the half hour that the tip took to arrive
+in our signal group.
+
+Solution: More expensive plans have instantaneous delivery.
 
 ## 2022-03-03 18:31:57+00:00
 
