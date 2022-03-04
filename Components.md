@@ -4,8 +4,6 @@
 
 ### Standard account
 
-You have 0 active subscriptions working full power till 2022/04/02 05:44 UTC+01
-
 Pro: active
 Funds on your account: €0.00
 30-day fee: €1.20 (148₽)
