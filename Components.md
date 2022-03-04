@@ -4,12 +4,7 @@
 
 ### Standard account
 
-- Pro: active
-- Funds on your account: €0.00
-- 30-day fee: €1.20 (148₽)
-- Express: 1/1
-- Next payment: 2022/04/03 21:00 UTC+01
+- Standard account fee for March 2022: 148₽ (€1)
+- Pro feature: express delivery for @us30dowjonesking: 148₽ (€1)
 
 You have enough funds to run Pro till 2022/04/03 21:00 UTC+01
-
-Auto-payment is off
