@@ -1,3 +1,7 @@
+## Deno - execution engine runtime
+
+## Velociraptor - script runner
+
 ## Junction bot
 
 [Junction bot](https://docs.junction.space/) is a Telegram aggregator & forwarder.
