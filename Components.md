@@ -1,6 +1,27 @@
-## Deno - execution engine runtime
+## Kingbot
 
-## Velociraptor - script runner
+The Kingbot has a few components.
+
+### Exchange Socket
+
+The bot is able to connect to exchanges via web-sockets to receive lightening-fast
+updates and order creation.
+
+### Telegram Server
+
+Web server listening to client requests
+
+### Telegram Client
+
+Telethon client written in Python
+
+## Deno
+
+[Deno](https://deno.land/) is the execution engine runtime.
+
+## Velociraptor
+
+[Velociraptor](https://velociraptor.run/) makes it easy to run scripts.
 
 ## Junction bot
 
