@@ -4,7 +4,8 @@
 
 Because some channels are enabling the [Protected Content][1] feature enabled in Telegram
 December 7, 2021; text content is not available to bots, unfortunately. Therefore an
-external service is currently needed to forward these messages to our Signal group.
+external service is currently needed to forward these messages to our Signal group where
+the bot will have access to the message which contains the signal data.
 
 ### Fees for March 2022
 
