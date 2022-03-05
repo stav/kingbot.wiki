@@ -7,14 +7,14 @@ The Kingbot is written in _TypeScript_ and comprises the following components:
 The exchange sockets are `WebSocket` connections the bot opens with exchanges
 giving us nearly instantaneous updates and order creation.
 
-Telegram
+### Telegram
 
 The Telegram machinery is split up into two separate components, a **client**
 and a **server**, because we need to log in as a _user_, i.e. not a _bot_, so
 that we can get updates from private channels in-which the Kingbot is not a
 member.
 
-### Telegram Server
+#### Telegram Server
 
 The Telegram server is a web server listening to client requests on `localhost`
 port 8000.
@@ -22,7 +22,7 @@ port 8000.
 If we are using [Junction bot](#junction-bot) then we could conceivably use a
 JavaScript library (e.g. Grammy) instead of the current client/server architecture.
 
-### Telegram Client
+#### Telegram Client
 
 The Telegram client is written in Python and uses the excellent _**Telethon**_
 library. The client receives an update from the specific channels it listens to
