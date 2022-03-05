@@ -9,12 +9,18 @@ giving us nearly instantaneous updates and order creation.
 
 ### Telegram
 
+The job of the Telegram component is to:
+
+1. listen to messages on certain Telegram chats,
+2. parse the messages for signal data (e.g. entry price),
+3. create an exchange position.
+
 The Telegram machinery is split up into two separate components, a **client**
 and a **server**, because we need to log in as a _user_, i.e. not a _bot_, so
 that we can get updates from private channels in-which the Kingbot is not a
 member.
 
-If we are using [Junction bot](#junction-bot) then we could conceivably use a
+> If we are using [Junction bot](#junction-bot) then we could conceivably use a
 JavaScript library (e.g. Grammy) instead of the current client/server architecture.
 
 #### Telegram Server
