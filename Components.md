@@ -1,6 +1,6 @@
 ## Kingbot Source
 
-The Kingbot is written in _TypeScript_ and comprises the following components:
+The Kingbot is written in _TypeScript_ and is comprised of the following components:
 
 ### Exchange Socket
 
