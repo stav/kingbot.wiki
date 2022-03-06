@@ -20,8 +20,9 @@ and a **server**, because we need to log in as a _user_, i.e. not a _bot_, so
 that we can get updates from private channels in-which the Kingbot is not a
 member.
 
-> If we are using [Junction bot](#junction-bot) then we could conceivably use a
-JavaScript library (e.g. Grammy) instead of the current client/server architecture.
+> If we are using [Junction bot](#junction-bot) then we could conceivably use 
+  a JavaScript library (e.g. Grammy) instead of the current Python/Telethon 
+  client/server architecture.
 
 #### Telegram Server
 
