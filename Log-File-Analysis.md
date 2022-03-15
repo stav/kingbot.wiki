@@ -2,7 +2,7 @@ In order to make sure the bot is working correctly we need to follow money.
 
 The data flow is:
 
-`Telegram` -> `SignalBot` -> `K1NG Signals` -> `Telethon` -> `Sserver` -> `Parser` -> `XTB`
+`DowJones` => `SignalBot` => `K1NG Signals` => `Telethon` => `Server` => `Parser` => `XTB`
 
 Here is a list of the log files:
 
@@ -13,9 +13,9 @@ Here is a list of the log files:
 	├──  telegram-server.log
 	└──  telethonx.log
 
-The basic flow is:
+The basic log flow is:
 
-	telethonx -> parser -> server
+	telethonx => telegram-parser => telegram-server
 
 ## Telethon
 
@@ -23,37 +23,102 @@ The _Telethon_ client is the first line of defense.  It is the thing that listen
 to the _Telegram_ chats for messages and sends them to the Kingbot server for
 processing.
 
-The Telethon log file is called `telethonx.log` and contains lines like:
+### Preamble
 
-	2022-03-15 10:44:26,187 ¦ DEBUG ¦ __main__ ¦ Got event message Message(...)
-	2022-03-15 10:44:26,179 ¦ DEBUG ¦ __main__ ¦ Sending request to http://localhost:8000
-	2022-03-15 10:44:26,187 ¦ DEBUG ¦ __main__ ¦ Got response: b'...'
+Each log line contains a _preamble_ at the beginning:
+
+	2022-03-15 10:34:30,658 ¦ DEBUG ¦ __main__ ¦ Got event message Message(...)
+
+The preamble if broken down as:
+
+- date - ` 2022-03-15`
+- time - `10:34:30`
+- milliseconds - `658`
+- separator - `¦`
+- type - `DEBUG`
+- separator - `¦`
+- program - `__main__`
+- separator - `¦`
+
+After the preamble is the actual event message
+
+### Telethon log event
+
+The Telethon log file is called `telethonx.log`.
+
+When the  client hears a message it makes three (3) log entries:
+
+	2022-03-15 10:34:30,658 ¦ DEBUG ¦ __main__ ¦ Got event message Message(...)
+	2022-03-15 10:34:30,659 ¦ DEBUG ¦ __main__ ¦ Sending request to http://localhost:8000
+	2022-03-15 10:34:33,495 ¦ DEBUG ¦ __main__ ¦ Got response: b'...'
 
 In the above three lines we can see that three (3) things are logged:
 
 1. the client got the chat message,
-2. a data request is sent to the server,
+2. the client sent a data request is sent to the server,
 3. the client received a response from the server.
 
-A typical server response might look something like:
+> NOTE: The server response took almost three (3) seconds.
 
-	b'Error: No parsers available for data 1699473616 {"cid":1699473616,"fid":"PeerUser(user_id=374139448)","date":"2022-03-15 14:44:26+00:00","eindex":1,"msg":"US30 DOW JONES \\nGOLD TP 1 HIT 40 PIPS"}'
+A typical server response log entry might look something like:
 
-This response can be broken down into:
+	b'2022-03-15 10:34:33,495 ¦ DEBUG ¦ __main__ ¦ Got response: b'[\n  {\n    order: 363444381,\n    requestStatus: 4,\n    message: "Invalid prices(limit)",\n    customComment: "Kingbot Telegram Signal",\n    ask: 0,\n    bid: 0\n  },\n  {\n    order: 363444390,\n    requestStatus: 4,\n    message: "Invalid prices(limit)",\n    customComment: "Kingbot Telegram Signal",\n    ask: 0,\n    bid: 0\n  },\n  {\n    order: 363444394,\n    requestStatus: 4,\n    message: "Invalid prices(limit)",\n    customComment: "Kingbot Telegram Signal",\n    ask: 0,\n    bid: 0\n  }\n]'
 
-- Message - `Error: No parsers available for data`
-- Chat Id number - `1699473616` (K1NG Signals)
-- Data sent to server - `{"cid":1699473616,"fid":"PeerUser(user_id=374139448)"...`
+Let's format the above server response in the log entry:
 
-The data above sent to the server is easier to read formatted:
+	[
+	  {
+	    order: 363444381,
+	    requestStatus: 4,
+	    message: "Invalid prices(limit)",
+	    customComment: "Kingbot Telegram Signal",
+	    ask: 0,
+	    bid: 0
+	  },
+	  {
+	    order: 363444390,
+	    requestStatus: 4,
+	    message: "Invalid prices(limit)",
+	    customComment: "Kingbot Telegram Signal",
+	    ask: 0,
+	    bid: 0
+	  },
+	  {
+	    order: 363444394,
+	    requestStatus: 4,
+	    message: "Invalid prices(limit)",
+	    customComment: "Kingbot Telegram Signal",
+	    ask: 0,
+	    bid: 0
+	  }
+	]
 
-	{
-	    "cid": 1699473616,
-	    "fid": "PeerUser(user_id=374139448)",
-	    "date": "2022-03-15 14:44:26+00:00",
-	    "eindex": 1,
-	    "msg": "US30 DOW JONES \\nGOLD TP 1 HIT 40 PIPS"
-	}
+We can see that three (3) orders were attempted on the exchange but that all came
+back with the same error message: `"Invalid prices(limit"`. This error is usually
+caused by the signal coming in after the price has moved past the order entry.
 
-So what we need is take the signals from the K1NG Signals group and go to the telethonx.log file and look up the event based on the time and make sure that the message was sent to the server
+Let's look at the line at `2022-03-15 10:34:30,658`:
 
+	2022-03-15 10:34:30,658 ¦ DEBUG ¦ __main__ ¦ Got event message Message(
+		...
+		peer_id=PeerChannel(
+			channel_id=1699473616
+		),
+		message='US30 DOW JONES 🇺🇸\nGOLD BUY 1908\nSL  1896\nTP  1912\nTP  1923\nTP  1940\n\n#USE #PROPER #RISK',
+		...
+	)
+
+We can see that the message came in on our _K1NG Signals_ group (`1699473616`)
+with the message:
+
+	US30 DOW JONES 🇺🇸
+	GOLD BUY 1908
+	SL  1896
+	TP  1912
+	TP  1923
+	TP  1940
+
+	#USE #PROPER #RISK
+
+So now we could go to the exchange history chart and look at what the price was
+at 10:34 the morning of Tuesday, March 15th.
