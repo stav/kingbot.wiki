@@ -19,11 +19,17 @@ The _Telethon_ client is the first line of defense.  It is the thing that listen
 to the _Telegram_ chats for messages and sends them to the Kingbot server for
 processing.
 
-The log files look like:
+The Telethon log file is called `telethonx.log` and contains lines like:
 
 	2022-03-15 10:44:26,187 ¦ DEBUG ¦ __main__ ¦ Got event message Message(...)
 	2022-03-15 10:44:26,179 ¦ DEBUG ¦ __main__ ¦ Sending request to http://localhost:8000
 	2022-03-15 10:44:26,187 ¦ DEBUG ¦ __main__ ¦ Got response: b'...'
+
+In the above three lines we can see that three (3) things are logged:
+
+1. the client got the chat message,
+2. a data request is sent to the server,
+3. the client received a response from the server.
 
 A typical server response might look something like:
 
@@ -35,7 +41,7 @@ This response can be broken down into:
 - Chat Id number - `1699473616` (K1NG Signals)
 - Data sent to server - `{"cid":1699473616,"fid":"PeerUser(user_id=374139448)"...`
 
-The data sent to the server look like:
+The data above sent to the server is easier to read formatted:
 
 	{
 	    "cid": 1699473616,
