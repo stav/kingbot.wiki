@@ -1,5 +1,9 @@
 In order to make sure the bot is working correctly we need to follow money.
 
+The data flow is:
+
+`Telegram` -> `SignalBot` -> `K1NG Signals` -> `Telethon` -> `Sserver` -> `Parser` -> `XTB`
+
 Here is a list of the log files:
 
 	logs
