@@ -55,8 +55,8 @@ When the  client hears a message it makes three (3) log entries:
 In the above three lines we can see that three (3) things are logged:
 
 1. the client got the chat message,
-2. the client sent a data request is sent to the server,
-3. the client received a response from the server.
+2. the client sent a data request to the server,
+3. the client received a response back from the server.
 
 > NOTE: The server response took almost three (3) seconds.
 
@@ -94,7 +94,7 @@ Let's format the above server response in the log entry:
 	]
 
 We can see that three (3) orders were attempted on the exchange but that all came
-back with the same error message: `"Invalid prices(limit"`. This error is usually
+back with the same error message: `"Invalid prices(limit)"`. This error is usually
 caused by the signal coming in after the price has moved past the order entry.
 
 Let's look at the line at `2022-03-15 10:34:30,658`:
