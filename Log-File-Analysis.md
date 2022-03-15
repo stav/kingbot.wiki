@@ -46,7 +46,7 @@ After the preamble is the actual event message
 
 The Telethon log file is called `telethonx.log`.
 
-When the  client hears a message it makes three (3) log entries:
+When the client hears a message it makes three (3) log entries:
 
 	2022-03-15 10:34:30,658 ¦ DEBUG ¦ __main__ ¦ Got event message Message(...)
 	2022-03-15 10:34:30,659 ¦ DEBUG ¦ __main__ ¦ Sending request to http://localhost:8000
