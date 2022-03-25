@@ -4,18 +4,9 @@ The data flow is:
 
 `DowJones` => `SignalBot` => `K1NG Signals` => `Telethon` => `Server` => `Parser` => `XTB`
 
-Here is a list of the log files:
+The main log entries are contained in a single file:
 
-	logs
-	├──  kingbot.log
-	├──  kingmsg.log
-	├──  telegram-parser.log
-	├──  telegram-server.log
-	└──  telethonx.log
-
-The basic log flow is:
-
-	telethonx => telegram-parser => telegram-server
+	kingbot.log
 
 ## Telethon
 
